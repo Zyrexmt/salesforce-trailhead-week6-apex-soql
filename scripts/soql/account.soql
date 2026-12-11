@@ -1,0 +1,53 @@
+// 1
+// Aqui foi feito uma consulta que retorna o nome e email dos 5 primeiros
+// contatos encontrados por ordem alfabetica 
+// SELECT Name, Email FROM Contact ORDER BY Name ASC LIMIT 5  
+
+// 2
+// Foi feito uma consulta que retorna o nome do contato e o Nome
+// da Conta a qual o contato pertence. Consulta de relacionamento filho para pai.
+// SELECT Name, Account.Name FROM Contact
+
+// 3
+// Já aqui foi feita uma consulta pai para filho. Onde era preciso retornar o Nome 
+// da conta e o nome dos contatos relacionados a ela. Para isso é necessário fazer uma
+// subconsulta dentro da consulta principal, e assim lembrar de colocar o nome correto (api) de filho,
+// ou seja, para Account e Contact, Account Name (AccountId) o filho é Contact (Contacts).
+// SELECT Name, (SELECT Name FROM Contacts) FROM Account
+
+// 4
+// Ela encontra contatos com o sobrenome Forbes e retorna o valor do campo AccountId de cada contato.
+// (A subconsulta da cláusula WHERE faz isso.). Em seguida, ela encontra o valor desse AccountId no campo Id
+// de uma conta e recebe o nome dessa conta. (A cláusula WHERE principal faz isso.)
+// Em seguida, a consulta olha os contatos relacionados da conta e obtém o nome de cada contato. 
+// (A subconsulta da consulta principal faz isso.). Finalmente, a consulta principal retorna o nome de cada
+// conta que tenha um contato relacionado com o sobrenome Forbes e, para cada uma dessas contas,
+//  os nomes de todos os contatos relacionados.
+// SELECT Name, (SELECT Name FROM Contacts)
+// FROM Account
+// WHERE Id IN (SELECT AccountId FROM Contact WHERE LastName = 'Forbes')
+
+// 5
+// Consulta em objetos personalizados (Custom Objects)
+// SELECT Address__c, Picture__c, Broker__c FROM Property__c
+
+// 6
+// Filho para Pai
+// Aprimorando a consulta pois o Objeto Broker__c retorna o Id, entao e necessario uma
+// consulta de relacionamento
+// SELECT Address__c, Picture__c, Broker__c.Name FROM Property__c
+// Isso retorna erro, pois ali ele tenta acessar o campo Broker, e quando tentamos pegar o Name, ele nao encontra
+// por isso, para objetos personalizados utilizamos outro metodo, colocamos o __r. Segue o exemplo na consulta 7
+
+// 7
+// SELECT Address__c, Picture__c, Broker__r.Name FROM Property__c
+
+// 8
+// Agora queremos realizar uma consulta Pai para Filho, com isso temos de lembrar que para acessar outro objeto
+// personalizado, se torna necessário colocar __r ao final da API do objeto. (Ao final da API do objeto, não do campo),
+// o campo (field) continua sendo __c, mas no Objeto (object) é trocado por __r.
+// SELECT Name, (SELECT Address__c, Price__c FROM Properties__r) FROM Broker__c
+
+// 9
+// Como saber quais corretores venderam (fecharam) um imóvel usando agregadores e agrupadores.
+SELECT MAX(Status__c), Broker__r.Name FROM Property__c GROUP BY Broker__r.Name HAVING MAX(Status__c) = 'Closed';
