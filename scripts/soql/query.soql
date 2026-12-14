@@ -1,0 +1,3 @@
+SELECT Name, Phone
+  FROM Account
+  ORDER BY Name DESC

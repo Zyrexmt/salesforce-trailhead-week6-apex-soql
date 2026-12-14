@@ -1,18 +1,11 @@
 public class AccountHandler {
-    public static void insertAccount(Integer value) {
-        Integer count = 1;
-        List<Account> addAccounts = new List<Account>();
-        while (count <= value) {
-            Account store = new Account();
-            store.Name = 'Acme Inc '+ count;
-            store.AccountNumber = 'A000'+count;
-            addAccounts.add(store);
-            System.debug('Conta numero '+ count+' adicionada.');
-            System.debug(addAccounts);
-            count++;
+    public static Account insertNewAccount(String nameAccount) {
+        Account newAcc = new Account(Name = nameAccount);
+        Database.SaveResult sr = Database.insert(newAcc, false);
+        if(sr.isSuccess()) {
+            return newAcc;
+        } else {
+            return null;
         }
-        System.debug('Numero de contas adicionados: '+ addAccounts.size());
-        System.debug(addAccounts);
-        insert addAccounts;
     }
 }
